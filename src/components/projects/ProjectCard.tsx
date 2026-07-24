@@ -13,16 +13,22 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, index, isActive = false }: ProjectCardProps) {
   return (
     <div
-      className={`project-card group relative flex flex-col justify-between h-[520px] w-[340px] sm:w-[480px] shrink-0 rounded-3xl border transition-all duration-500 overflow-hidden ${
+      className={`project-card group relative flex flex-col justify-between h-[530px] w-[340px] sm:w-[480px] shrink-0 rounded-3xl border transition-all duration-500 overflow-hidden ${
         isActive
           ? "border-cyan-400/60 bg-slate-900/95 scale-105 shadow-[0_20px_60px_rgba(6,182,212,0.35)] filter-none z-20"
           : "border-white/10 bg-slate-900/60 scale-95 opacity-70 blur-[1px] rotate-y-6 z-10"
       }`}
       style={{ perspective: 1000, willChange: "transform, opacity, filter" }}
     >
-      {/* Project Image Banner Header */}
+      {/* Project Image Banner Header (Clickable Link) */}
       {project.image && (
-        <div className="relative h-44 sm:h-52 w-full overflow-hidden border-b border-white/10 bg-slate-950">
+        <a
+          href={project.liveUrl || "#"}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor="OPEN"
+          className="relative block h-48 sm:h-56 w-full overflow-hidden border-b border-white/10 bg-slate-950 group-hover:cursor-pointer"
+        >
           <img
             src={project.image}
             alt={project.title}
@@ -39,7 +45,7 @@ export default function ProjectCard({ project, index, isActive = false }: Projec
           <div className="absolute top-3 right-3 z-10 rounded-full border border-white/15 bg-slate-950/80 px-3 py-1 text-[10px] font-mono text-slate-300 backdrop-blur-md">
             {project.role}
           </div>
-        </div>
+        </a>
       )}
 
       {/* Card Body Content */}
@@ -47,9 +53,18 @@ export default function ProjectCard({ project, index, isActive = false }: Projec
         
         {/* Title & Description */}
         <div className="space-y-2">
-          <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight group-hover:text-cyan-300 transition-colors">
-            {project.title}
-          </h3>
+          <a
+            href={project.liveUrl || "#"}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="OPEN"
+            className="group/title block"
+          >
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight group-hover/title:text-cyan-300 transition-colors flex items-center gap-2">
+              <span>{project.title}</span>
+              <ExternalLink className="h-4 w-4 opacity-0 group-hover/title:opacity-100 text-cyan-400 transition-opacity" />
+            </h3>
+          </a>
 
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
             {project.description}
@@ -79,7 +94,7 @@ export default function ProjectCard({ project, index, isActive = false }: Projec
                 data-cursor="OPEN"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-1.5 text-xs font-semibold text-white shadow-md transition-all duration-300 hover:shadow-[0_0_20px_#06b6d4] hover:scale-105"
               >
-                <span>Live Preview</span>
+                <span>Visit Live Site</span>
                 <ExternalLink className="h-3 w-3" />
               </a>
             )}
